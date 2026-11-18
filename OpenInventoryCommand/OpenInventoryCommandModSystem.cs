@@ -94,7 +94,7 @@ public class OpenInventoryCommandModSystem : ModSystem
             {
                 // if the new inventory is the same as the currently open one, just close it without opening again
                 SetMainInventory(inventory, InventoryType.Main);
-                return TextCommandResult.Success();
+                return TextCommandResult.Success(null); // null message to avoid creating a newline
             }
         }
 
@@ -110,7 +110,7 @@ public class OpenInventoryCommandModSystem : ModSystem
 
         SetMainInventory(inventory, newType);
 
-        return TextCommandResult.Success();
+        return TextCommandResult.Success(null); // null message to avoid creating a newline
     }
 
     private void SetMainInventory(GuiDialog inventory, InventoryType newType)
@@ -131,6 +131,7 @@ public class OpenInventoryCommandModSystem : ModSystem
     {
         switch (newType)
         {
+            // case InventoryType.Switch: return inventory.IsOpened(); // ? consider
             case InventoryType.Switch: return false; // would always return false either way
             case InventoryType.Close: return true; // causes an early return in SetMainInventory
         }
